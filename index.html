@@ -1,1 +1,277 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><title>Nebo Control</title><p><a href="https://github.com/1goguscz2003-wq/NeboControl-Releases/releases/download/v2.7.24/NeboControl-2.7.24.exe">Скачать Nebo Control</a></p></html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nebo Control: бот для игры «Небоскрёбы»</title>
+<meta name="description" content="Программа для nebo.mobi: возит лифт, собирает выручку, закупает товар, выполняет задания и забирает награды. Windows и Android.">
+<meta name="theme-color" content="#0b1638">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nebo Control: бот для игры «Небоскрёбы»">
+<meta property="og:description" content="Возит лифт, собирает выручку, выполняет задания. Скачать для Windows и Android.">
+<meta property="og:image" content="https://1goguscz2003-wq.github.io/NeboControl-Releases/i/og.jpg">
+<link rel="icon" href="i/icon.png"><link rel="apple-touch-icon" href="i/icon.png">
+<link rel="preload" href="f/dc.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:D;src:url(f/dc.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:D;src:url(f/dl.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:B;src:url(f/bc.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:B;src:url(f/bl.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{--night:#0b1638;--wall:#13255c;--wall2:#1a3176;--line:#2c4690;--lamp:#ffc559;--glow:#ffe6ac;--text:#eaf0ff;--soft:#b4c3ec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--text);font:400 18px/1.55 B,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:D,"Arial Narrow",sans-serif;margin:0;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(44px,6.4vw,84px);line-height:.92;letter-spacing:-.01em}
+h3{font-weight:750;font-size:30px;line-height:1.05}
+p{margin:0}a{color:var(--glow)}img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.lead{color:var(--soft);font-size:20px;max-width:62ch;margin-top:18px}
+
+/* Крыша */
+.roof{position:relative;overflow:hidden;background:linear-gradient(#070e28,#122763 72%,#27418f);padding:26px 0 0}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.roof .wrap{position:relative}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top img{width:52px;height:52px}
+.top b{font:800 28px/1 D,sans-serif}
+.top nav{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+.top nav a{color:var(--text);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--lamp)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:end;padding-top:64px}
+.hero>*{min-width:0}
+h1{font-weight:900;font-size:clamp(58px,8.2vw,124px);line-height:.84;letter-spacing:-.015em}
+.hero .lead{color:#d5dffb}
+.hero-text{padding-bottom:64px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:30px}
+.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 30px;background:var(--lamp);color:#1b1503;border-radius:6px;text-decoration:none;font:800 27px/1.05 D,sans-serif;box-shadow:0 0 0 1px #ffdf9d inset,0 10px 44px rgba(255,190,80,.35);transition:background .15s,transform .15s}
+.btn small{font:500 15px/1.3 B,sans-serif;opacity:.82;margin-top:3px}
+.btn:hover{background:#ffd685}.btn:active{transform:translateY(2px)}
+.alt{color:#d5dffb;font-size:17px}
+.shot{background:#05091c;padding:10px 10px 0;border-radius:12px 12px 0 0;border:1px solid #4964b3;border-bottom:0;box-shadow:0 -10px 90px rgba(255,150,205,.22)}
+.shot img{border-radius:5px 5px 0 0;width:100%}
+
+/* Этажи */
+.house{background:var(--wall);border-top:12px solid #3c59ac}
+.floor{padding:92px 0;border-bottom:12px solid #0e1c49;position:relative}
+.floor:nth-of-type(even){background:var(--wall2)}
+.rows{margin-top:46px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:14px 250px 1fr;gap:26px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row i{align-self:stretch;background:var(--c);border-radius:2px}
+.row p{color:#d2dcfa;max-width:66ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;margin-top:46px}
+.two p{color:#d2dcfa;margin-top:10px;max-width:52ch}
+
+.themes{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;margin-top:44px;align-items:start}
+.pick{display:flex;flex-direction:column;gap:8px}
+.pick button{font:600 19px/1.2 B,sans-serif;color:var(--text);background:none;border:1px solid var(--line);border-left:8px solid var(--c);border-radius:4px;padding:14px 16px;text-align:left;cursor:pointer}
+.pick button:hover{background:#21398a}
+.pick button[aria-pressed=true]{background:var(--glow);color:#1b1503;border-color:var(--glow);border-left-color:var(--c)}
+.themes img{border-radius:8px;border:1px solid #4964b3;width:100%;aspect-ratio:16/9;background:#0b1638}
+
+.get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.get>div{padding:30px;display:flex;flex-direction:column;gap:10px}
+.get>div+div{border-left:1px solid var(--line)}
+.get .mine{background:#21398a}
+.get p{color:#d2dcfa;font-size:17px}
+.get .btn{margin-top:auto;font-size:24px;align-items:flex-start}
+.get>div:not(.mine) .btn{background:transparent;color:var(--glow);box-shadow:0 0 0 2px var(--lamp) inset}
+.get>div:not(.mine) .btn:hover{background:rgba(255,197,89,.14)}
+.note{margin-top:26px;padding:24px 28px;background:var(--glow);color:#241c06;border-radius:8px}
+.note h3{font-size:32px}.note ol{margin:12px 0 0;padding-left:22px;max-width:70ch}.note li+li{margin-top:6px}.note a{color:#5a3700}
+.sum{margin-top:20px;color:var(--soft);font-size:16px}
+.sum code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+
+.steps{list-style:none;margin:44px 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px}
+.steps li{counter-increment:s;color:#d2dcfa}
+.steps li:before{content:counter(s);display:block;font:900 60px/.9 D,sans-serif;color:var(--lamp)}
+.steps b{display:block;color:var(--text);font:750 27px/1.1 D,sans-serif;margin:8px 0 6px}
+details{border-bottom:1px solid var(--line)}
+.book{margin-top:54px;border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font:700 26px/1.15 D,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--lamp);font-size:32px;line-height:.8}
+details[open] summary:after{content:"–"}
+details>div{padding:0 0 24px;color:#d2dcfa;max-width:72ch}
+
+.lobby{background:#0a1330;padding:80px 0 60px}
+.door{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.door a{color:var(--text);text-decoration:none;border:1px solid #4964b3;border-radius:6px;padding:14px 22px;font-weight:600}
+.door a:hover{background:var(--wall2);border-color:var(--lamp)}
+.legal{margin-top:46px;color:var(--soft);font-size:16px;max-width:76ch}
+
+/* Лифт */
+.lift{position:fixed;right:22px;top:14vh;height:72vh;width:58px;z-index:5;border-inline:2px solid rgba(150,175,240,.35)}
+.lift a{position:absolute;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:center;background:var(--glow);color:#1b1503;font:900 40px/1 D,sans-serif;text-decoration:none;border-radius:4px;box-shadow:0 0 34px rgba(255,205,110,.55);top:0;will-change:transform}
+@media(max-width:1340px){.lift{display:none}}
+@media(max-width:900px){
+ body{font-size:17px}.top nav{display:none}
+ .hero{grid-template-columns:minmax(0,1fr);gap:0;padding-top:44px}.hero-text{padding-bottom:40px}
+ .floor{padding:64px 0}.row{grid-template-columns:10px 1fr;gap:6px 18px}.row i{grid-row:1/3}
+ .two,.get,.steps,.themes{grid-template-columns:minmax(0,1fr)}
+ .get>div+div{border-left:0;border-top:1px solid var(--line)}
+ .pick{flex-direction:row;flex-wrap:wrap}.pick button{font-size:17px;padding:11px 14px}
+ .themes img{order:-1}.go .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="roof" data-floor="5">
+ <canvas id="sky" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="top"><img src="i/logo.webp" alt="" width="52" height="52"><b>Nebo Control</b>
+   <nav><a href="#work">Что умеет</a><a href="#themes">Темы</a><a href="#get">Скачать</a><a href="#guide">Инструкция</a><a href="#lobby">Контакты</a></nav></div>
+  <div class="hero">
+   <div class="hero-text">
+    <h1>Башня работает, пока вы заняты</h1>
+    <p class="lead">Nebo Control сам играет за вас в «Небоскрёбы» на nebo.mobi: возит лифт, собирает выручку, закупает товар, выполняет задания и забирает награды.</p>
+    <div class="go"><a class="btn" id="main" data-get="win" href="https://github.com/1goguscz2003-wq/NeboControl-Releases/releases/download/v2.7.24/NeboControl-2.7.24.exe"><span id="mainName">Скачать для Windows</span><small id="mainInfo">версия 2.7.24, 98 МБ</small></a>
+    <a class="alt" href="#get">Другие версии</a></div>
+   </div>
+   <div class="shot"><img src="i/sakura.webp" width="1500" height="843" alt="Окно Nebo Control: список аккаунтов, статистика, задания в работе и журнал" fetchpriority="high"></div>
+  </div>
+ </div>
+</header>
+
+<main class="house">
+<section class="floor" id="work" data-floor="4"><div class="wrap">
+ <h2>Всё, что вы делали руками</h2>
+ <p class="lead">Отметьте нужное галочками. Бот делает только то, что вы включили.</p>
+ <div class="rows">
+  <div class="row" style="--c:#4fb75a"><i></i><h3>Башня</h3><p>Собирает выручку, выкладывает и закупает товар, строит и открывает этажи, улучшает лифт, вестибюль и технику.</p></div>
+  <div class="row" style="--c:#3d9be9"><i></i><h3>Лифт</h3><p>Развозит посетителей по этажам и зовёт новых, когда это нужно для задания.</p></div>
+  <div class="row" style="--c:#f4b63d"><i></i><h3>Задания и награды</h3><p>Личные и городские задания, коллекции, сундуки, VIP и контракты. Берёт, помогает выполнить и забирает награду в выбранное вами время.</p></div>
+  <div class="row" style="--c:#e25c54"><i></i><h3>Жители и гостиница</h3><p>Нанимает опытных, выселяет по вашим правилам, расставляет по работам мечты, обучает специалистов.</p></div>
+  <div class="row" style="--c:#9b6ee0"><i></i><h3>Лабиринт</h3><p>Проходит до комнаты, которую вы выбрали: каждый день, только под задание или в дни повышенного опыта.</p></div>
+  <div class="row" style="--c:#40bebe"><i></i><h3>Ивенты</h3><p>Рыбалка, Бюро заказов, Ферма, Марафон 2027 и другие события игры.</p></div>
+  <div class="row" style="--c:#ff8fc0"><i></i><h3>Город</h3><p>Приглашает игроков, встречает новичков, следит за маркетингом, пиаром и бюджетом.</p></div>
+ </div>
+</div></section>
+
+<section class="floor" data-floor="4"><div class="wrap">
+ <h2>Управляете вы, а не бот</h2>
+ <div class="two">
+  <div><h3>Баксы под замком</h3><p>Всё, что тратит баксы, лежит в отдельном разделе. Можно задать дневной предел и остаток, ниже которого бот не опустится.</p></div>
+  <div><h3>Видно, почему не сделал</h3><p>Кнопка «Почему не сделал» простыми словами объясняет, что помешало: нет задания, выключена галочка или не хватает монет.</p></div>
+  <div><h3>Много аккаунтов сразу</h3><p>Аккаунты работают параллельно, у каждого могут быть свои настройки. Статистика и журнал ведутся по каждому.</p></div>
+  <div><h3>Обновляется сам</h3><p>Новая версия ставится автоматически, настройки и аккаунты остаются на месте. Это можно выключить.</p></div>
+ </div>
+</div></section>
+
+<section class="floor" id="themes" data-floor="3"><div class="wrap">
+ <h2>Выберите, как он выглядит</h2>
+ <p class="lead">Нажмите на тему, чтобы посмотреть. В программе есть «Мастер тем»: поставьте свою картинку, значки и цвета.</p>
+ <div class="themes">
+  <div class="pick" role="group" aria-label="Темы">
+   <button aria-pressed="true" data-t="sakura" style="--c:#ff7dbb">Sakura Glass</button>
+   <button aria-pressed="false" data-t="rain" style="--c:#a08a6c">Дождь за стеклом</button>
+   <button aria-pressed="false" data-t="aurora" style="--c:#35b4d6">Nebo Aurora</button>
+   <button aria-pressed="false" data-t="cosmos" style="--c:#a34be0">Космос</button>
+   <button aria-pressed="false" data-t="city" style="--c:#5b93dd">Город в сакуре</button>
+  </div>
+  <img id="look" src="i/sakura.webp" width="1200" height="675" loading="lazy" alt="Программа в теме Sakura Glass">
+ </div>
+</div></section>
+
+<section class="floor" id="get" data-floor="2"><div class="wrap">
+ <h2>Скачать Nebo Control</h2>
+ <p class="lead">Всегда последняя версия: сейчас <span id="ver">2.7.24</span>. Файл начнёт скачиваться сразу, вы останетесь на этой странице.</p>
+ <div class="get">
+  <div data-box="win" class="mine"><h3>Windows 10 и 11</h3><p>Один файл, устанавливать ничего не нужно.</p><a class="btn" data-get="win" href="https://github.com/1goguscz2003-wq/NeboControl-Releases/releases/download/v2.7.24/NeboControl-2.7.24.exe">Скачать для Windows<small data-size="win">98 МБ</small></a></div>
+  <div data-box="apk"><h3>Android</h3><p>Android 5 и новее. Работает на телефоне без компьютера.</p><a class="btn" data-get="apk" href="https://github.com/1goguscz2003-wq/NeboControl-Releases/releases/download/v2.7.24/NeboControl-2.7.24.apk">Скачать для Android<small data-size="apk">82 МБ</small></a></div>
+  <div data-box="win7"><h3>Windows 7</h3><p>Отдельная сборка для старых компьютеров.</p><a class="btn" data-get="win7" href="https://github.com/1goguscz2003-wq/NeboControl-Releases/releases/download/v2.7.24/NeboControl-2.7.24-Win7.exe">Скачать для Windows 7<small data-size="win7">30 МБ</small></a></div>
+ </div>
+ <div class="note" id="note" hidden aria-live="polite"></div>
+ <p class="sum" id="sum">Контрольная сумма файла для Windows (SHA-256): <code>ec070542b94438eaf5c6e909e03698465ed452cbf081eda6acf0b24e25b5a75e</code></p>
+</div></section>
+
+<!-- ИНСТРУКЦИЯ. Чтобы заполнить главу, замените текст между <div> и </div> внутри неё. -->
+<section class="floor" id="guide" data-floor="1"><div class="wrap">
+ <h2>Инструкция</h2>
+ <p class="lead">Первый запуск занимает несколько минут.</p>
+ <ol class="steps">
+  <li><b>Скачайте программу</b>Выберите версию для своего устройства этажом выше и откройте файл.</li>
+  <li><b>Привяжите устройство</b>В Telegram-боте <a href="https://t.me/nebo_control_lic_bot">@nebo_control_lic_bot</a> нажмите «Привязать устройство» и введите код в программе. Для этого нужна подписка на канал и чат.</li>
+  <li><b>Добавьте аккаунт</b>Нажмите «Новый» и войдите в игру.</li>
+  <li><b>Отметьте функции</b>Включите галочками то, что бот должен делать.</li>
+  <li><b>Нажмите ▶</b>Бот начнёт работу. Всё, что он сделал, видно в журнале.</li>
+ </ol>
+ <div class="book">
+  <details><summary>Аккаунты и вход</summary><div>Эту главу мы сейчас пишем.</div></details>
+  <details><summary>Башня и лифт</summary><div>Эту главу мы сейчас пишем.</div></details>
+  <details><summary>Задания и награды</summary><div>Эту главу мы сейчас пишем.</div></details>
+  <details><summary>Жители и гостиница</summary><div>Эту главу мы сейчас пишем.</div></details>
+  <details><summary>Лабиринт и ивенты</summary><div>Эту главу мы сейчас пишем.</div></details>
+  <details><summary>Баксы и пределы трат</summary><div>Эту главу мы сейчас пишем.</div></details>
+  <details><summary>Темы и «Мастер тем»</summary><div>Эту главу мы сейчас пишем.</div></details>
+  <details><summary>Если что-то не работает</summary><div>Нажмите «Почему не сделал» в журнале: программа покажет причину. Не помогло — напишите в чат, контакты внизу страницы.</div></details>
+ </div>
+</div></section>
+</main>
+
+<footer class="lobby" id="lobby" data-floor="0"><div class="wrap">
+ <h2>Заходите в гости</h2>
+ <p class="lead">Новости, помощь и живое общение игроков.</p>
+ <div class="door"><a href="https://t.me/NeboControl">Канал в Telegram</a><a href="https://t.me/NeboControlChat">Чат в Telegram</a><a href="https://t.me/nebo_control_lic_bot">Бот для привязки</a><a href="https://vk.ru/club168423661">Группа ВКонтакте</a></div>
+ <p class="legal">Nebo Control — неофициальная программа. Она не связана с создателями игры «Небоскрёбы» и сайта nebo.mobi.</p>
+</div></footer>
+
+<div class="lift" aria-hidden="true"><a href="#work" tabindex="-1" id="cab">5</a></div>
+
+<script>
+(function(){
+var R='1goguscz2003-wq/NeboControl-Releases',$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var ua=navigator.userAgent,os=/Android/i.test(ua)?'apk':/Windows NT 6\.[01]/.test(ua)?'win7':'win';
+var names={win:'Скачать для Windows',win7:'Скачать для Windows 7',apk:'Скачать для Android'};
+var link={},size={win:'98 МБ',win7:'30 МБ',apk:'82 МБ'},ver='2.7.24';
+$$('[data-box] [data-get]').forEach(function(a){link[a.dataset.get]=a.href});
+function paint(){
+ $$('[data-get]').forEach(function(a){if(a.id!=='main')a.href=link[a.dataset.get]});
+ $$('[data-size]').forEach(function(s){s.textContent=size[s.dataset.size]});
+ var m=$('#main');m.dataset.get=os;m.href=link[os];$('#mainName').textContent=names[os];$('#mainInfo').textContent='версия '+ver+', '+size[os];
+ $('#ver').textContent=ver;$$('[data-box]').forEach(function(b){b.classList.toggle('mine',b.dataset.box===os)});
+}
+paint();
+fetch('https://api.github.com/repos/'+R+'/releases/latest').then(function(r){return r.ok?r.json():null}).then(function(j){
+ if(!j||!j.assets)return;var got={};
+ j.assets.forEach(function(a){var k=/\.apk$/i.test(a.name)?'apk':/win7\.exe$/i.test(a.name)?'win7':/\.exe$/i.test(a.name)?'win':0;if(k)got[k]=a});
+ if(!got.win||!got.win7||!got.apk)return;
+ for(var k in got){link[k]=got[k].browser_download_url;size[k]=Math.round(got[k].size/1048576)+' МБ'}
+ ver=j.tag_name.replace(/^v/,'');
+ var d=got.win.digest;if(d)$('#sum code').textContent=d.replace('sha256:','');else if(ver!=='2.7.24')$('#sum').hidden=true;
+ paint();
+}).catch(function(){});
+var help={
+ win:'<li>Дождитесь конца загрузки и откройте файл из папки «Загрузки».</li><li>Если Windows покажет синее окно, нажмите «Подробнее», затем «Выполнить в любом случае»: у программы нет платной подписи издателя.</li><li>Дальше — <a href="#guide">привязка устройства и первый запуск</a>.</li>',
+ apk:'<li>Дождитесь конца загрузки и откройте файл из шторки уведомлений.</li><li>Телефон спросит разрешение на установку из браузера: разрешите и вернитесь назад.</li><li>Дальше — <a href="#guide">привязка устройства и первый запуск</a>.</li>'};
+help.win7=help.win;
+$$('[data-get]').forEach(function(a){a.addEventListener('click',function(){
+ var k=a.dataset.get,n=$('#note');n.innerHTML='<h3>Скачивание началось</h3><ol>'+help[k]+'</ol><p style="margin-top:12px"><a href="'+link[k]+'">Не началось? Скачать ещё раз</a></p>';n.hidden=false;
+ setTimeout(function(){n.scrollIntoView({block:'center'})},500);
+})});
+var tn={sakura:'Sakura Glass',rain:'Дождь за стеклом',aurora:'Nebo Aurora',cosmos:'Космос',city:'Город в сакуре'};
+$$('.pick button').forEach(function(b){b.addEventListener('click',function(){
+ $$('.pick button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var i=$('#look');i.src='i/'+b.dataset.t+'.webp';i.alt='Программа в теме '+tn[b.dataset.t];
+})});
+/* лифт едет вместе с прокруткой */
+var cab=$('#cab'),shaft=$('.lift'),fl=$$('[data-floor]');
+function ride(){var e=document.documentElement,p=e.scrollTop/Math.max(1,e.scrollHeight-innerHeight),mid=innerHeight*.5,n=5;
+ fl.forEach(function(f){if(f.getBoundingClientRect().top<mid)n=f.dataset.floor});if(p>.99)n=0;
+ cab.textContent=n;cab.style.transform='translateY('+p*(shaft.clientHeight-64)+'px)'}
+addEventListener('scroll',ride,{passive:true});addEventListener('resize',ride);ride();
+/* ночной город: окна загораются и гаснут */
+var c=$('#sky'),x=c.getContext('2d'),W,H,win=[],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function city(){var b=c.parentNode.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,1.5);W=b.width;H=b.height;c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0);win=[];
+ var s=11,r=function(){s=(s*16807)%2147483647;return s/2147483647};
+ x.clearRect(0,0,W,H);for(var i=0;i<W/7;i++){x.fillStyle='rgba(215,226,255,'+(.2+r()*.6)+')';x.fillRect(r()*W,r()*H*.6,r()<.12?2:1,r()<.12?2:1)}
+ [[.40,'#13265e',70,.30],[.26,'#0d1c4b',96,.42]].forEach(function(l){var X=-20;while(X<W){var w=l[2]*(.6+r()),h=H*(l[0]*(.45+r()*.9)),y=H-h;x.fillStyle=l[1];x.fillRect(X,y,w,h);
+  for(var a=X+9;a<X+w-10;a+=14)for(var q=y+12;q<H-8;q+=18){var on=r()<l[3]*.62;win.push([a,q,on,l[1]]);x.fillStyle=on?'#ffcf73':'rgba(90,120,200,.16)';x.fillRect(a,q,6,9)}X+=w+r()*16}})}
+function blink(){for(var i=0;i<3;i++){var w=win[Math.random()*win.length|0];if(!w)return;w[2]=!w[2]&&Math.random()<.5;x.fillStyle=w[3];x.fillRect(w[0],w[1],6,9);x.fillStyle=w[2]?'#ffcf73':'rgba(90,120,200,.16)';x.fillRect(w[0],w[1],6,9)}}
+city();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(city,200)});addEventListener('load',city);
+if(!calm)setInterval(function(){if(scrollY<innerHeight&&!document.hidden)blink()},420);
+})();
+</script>
+</body>
+</html>
