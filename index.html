@@ -39,11 +39,11 @@ p{margin:0}a{color:var(--glow)}img{max-width:100%;height:auto;display:block}
 .top nav{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
 .top nav a{color:var(--text);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .top nav a:hover{border-color:var(--lamp)}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:end;padding-top:64px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:34px 44px;align-items:end;padding-top:52px}
 .hero>*{min-width:0}
-h1{font-weight:900;font-size:clamp(58px,8.2vw,124px);line-height:.84;letter-spacing:-.015em}
+h1{grid-column:1/-1;max-width:9.5em;font-weight:900;font-size:clamp(58px,10vw,142px);line-height:.84;letter-spacing:-.015em}
 .hero .lead{color:#d5dffb}
-.hero-text{padding-bottom:64px}
+.hero-text{padding-bottom:56px}.hero-text .lead{margin-top:0}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:30px}
 .btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 30px;background:var(--lamp);color:#1b1503;border-radius:6px;text-decoration:none;font:800 27px/1.05 D,sans-serif;box-shadow:0 0 0 1px #ffdf9d inset,0 10px 44px rgba(255,190,80,.35);transition:background .15s,transform .15s}
 .btn small{font:500 15px/1.3 B,sans-serif;opacity:.82;margin-top:3px}
@@ -107,7 +107,7 @@ details>div{padding:0 0 24px;color:#d2dcfa;max-width:72ch}
 @media(max-width:1340px){.lift{display:none}}
 @media(max-width:900px){
  body{font-size:17px}.top nav{display:none}
- .hero{grid-template-columns:minmax(0,1fr);gap:0;padding-top:44px}.hero-text{padding-bottom:40px}
+ .hero{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:40px}.hero-text{padding-bottom:24px}
  .floor{padding:64px 0}.row{grid-template-columns:10px 1fr;gap:6px 18px}.row i{grid-row:1/3}
  .two,.get,.steps,.themes{grid-template-columns:minmax(0,1fr)}
  .get>div+div{border-left:0;border-top:1px solid var(--line)}
@@ -118,14 +118,14 @@ details>div{padding:0 0 24px;color:#d2dcfa;max-width:72ch}
 </style>
 </head>
 <body>
-<header class="roof" data-floor="5">
+<header class="roof" data-floor="6">
  <canvas id="sky" aria-hidden="true"></canvas>
  <div class="wrap">
   <div class="top"><img src="i/logo.webp" alt="" width="52" height="52"><b>Nebo Control</b>
    <nav><a href="#work">Что умеет</a><a href="#themes">Темы</a><a href="#get">Скачать</a><a href="#guide">Инструкция</a><a href="#lobby">Контакты</a></nav></div>
   <div class="hero">
+   <h1>Башня работает, пока вы заняты</h1>
    <div class="hero-text">
-    <h1>Башня работает, пока вы заняты</h1>
     <p class="lead">Nebo Control сам играет за вас в «Небоскрёбы» на nebo.mobi: возит лифт, собирает выручку, закупает товар, выполняет задания и забирает награды.</p>
     <div class="go"><a class="btn" id="main" data-get="win" href="https://github.com/1goguscz2003-wq/NeboControl-Releases/releases/download/v2.7.24/NeboControl-2.7.24.exe"><span id="mainName">Скачать для Windows</span><small id="mainInfo">версия 2.7.24, 98 МБ</small></a>
     <a class="alt" href="#get">Другие версии</a></div>
@@ -136,7 +136,7 @@ details>div{padding:0 0 24px;color:#d2dcfa;max-width:72ch}
 </header>
 
 <main class="house">
-<section class="floor" id="work" data-floor="4"><div class="wrap">
+<section class="floor" id="work" data-floor="5"><div class="wrap">
  <h2>Всё, что вы делали руками</h2>
  <p class="lead">Отметьте нужное галочками. Бот делает только то, что вы включили.</p>
  <div class="rows">
@@ -194,7 +194,7 @@ details>div{padding:0 0 24px;color:#d2dcfa;max-width:72ch}
  <ol class="steps">
   <li><b>Скачайте программу</b>Выберите версию для своего устройства этажом выше и откройте файл.</li>
   <li><b>Привяжите устройство</b>В Telegram-боте <a href="https://t.me/nebo_control_lic_bot">@nebo_control_lic_bot</a> нажмите «Привязать устройство» и введите код в программе. Для этого нужна подписка на канал и чат.</li>
-  <li><b>Добавьте аккаунт</b>Нажмите «Новый» и войдите в игру.</li>
+  <li><b>Добавьте аккаунт</b>Войдите в игру под своим аккаунтом. На компьютере это кнопка «Новый».</li>
   <li><b>Отметьте функции</b>Включите галочками то, что бот должен делать.</li>
   <li><b>Нажмите ▶</b>Бот начнёт работу. Всё, что он сделал, видно в журнале.</li>
  </ol>
@@ -218,7 +218,7 @@ details>div{padding:0 0 24px;color:#d2dcfa;max-width:72ch}
  <p class="legal">Nebo Control — неофициальная программа. Она не связана с создателями игры «Небоскрёбы» и сайта nebo.mobi.</p>
 </div></footer>
 
-<div class="lift" aria-hidden="true"><a href="#work" tabindex="-1" id="cab">5</a></div>
+<div class="lift" aria-hidden="true"><a href="#work" tabindex="-1" id="cab">6</a></div>
 
 <script>
 (function(){
@@ -257,7 +257,7 @@ $$('.pick button').forEach(function(b){b.addEventListener('click',function(){
 })});
 /* лифт едет вместе с прокруткой */
 var cab=$('#cab'),shaft=$('.lift'),fl=$$('[data-floor]');
-function ride(){var e=document.documentElement,p=e.scrollTop/Math.max(1,e.scrollHeight-innerHeight),mid=innerHeight*.5,n=5;
+function ride(){var e=document.documentElement,p=e.scrollTop/Math.max(1,e.scrollHeight-innerHeight),mid=innerHeight*.5,n=6;
  fl.forEach(function(f){if(f.getBoundingClientRect().top<mid)n=f.dataset.floor});if(p>.99)n=0;
  cab.textContent=n;cab.style.transform='translateY('+p*(shaft.clientHeight-64)+'px)'}
 addEventListener('scroll',ride,{passive:true});addEventListener('resize',ride);ride();
@@ -265,9 +265,10 @@ addEventListener('scroll',ride,{passive:true});addEventListener('resize',ride);r
 var c=$('#sky'),x=c.getContext('2d'),W,H,win=[],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function city(){var b=c.parentNode.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,1.5);W=b.width;H=b.height;c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0);win=[];
  var s=11,r=function(){s=(s*16807)%2147483647;return s/2147483647};
+ var no=$$('h1,.hero-text').map(function(e){var q=e.getBoundingClientRect();return[q.left-b.left-18,q.top-b.top-14,q.right-b.left+18,q.bottom-b.top-6]});
  x.clearRect(0,0,W,H);for(var i=0;i<W/7;i++){x.fillStyle='rgba(215,226,255,'+(.2+r()*.6)+')';x.fillRect(r()*W,r()*H*.6,r()<.12?2:1,r()<.12?2:1)}
  [[.40,'#13265e',70,.30],[.26,'#0d1c4b',96,.42]].forEach(function(l){var X=-20;while(X<W){var w=l[2]*(.6+r()),h=H*(l[0]*(.45+r()*.9)),y=H-h;x.fillStyle=l[1];x.fillRect(X,y,w,h);
-  for(var a=X+9;a<X+w-10;a+=14)for(var q=y+12;q<H-8;q+=18){var on=r()<l[3]*.62;win.push([a,q,on,l[1]]);x.fillStyle=on?'#ffcf73':'rgba(90,120,200,.16)';x.fillRect(a,q,6,9)}X+=w+r()*16}})}
+  for(var a=X+9;a<X+w-10;a+=14)for(var q=y+12;q<H-8;q+=18){if(no.some(function(z){return a>z[0]&&a<z[2]&&q>z[1]&&q<z[3]}))continue;var on=r()<l[3]*.62;win.push([a,q,on,l[1]]);x.fillStyle=on?'#ffcf73':'rgba(90,120,200,.16)';x.fillRect(a,q,6,9)}X+=w+r()*16}})}
 function blink(){for(var i=0;i<3;i++){var w=win[Math.random()*win.length|0];if(!w)return;w[2]=!w[2]&&Math.random()<.5;x.fillStyle=w[3];x.fillRect(w[0],w[1],6,9);x.fillStyle=w[2]?'#ffcf73':'rgba(90,120,200,.16)';x.fillRect(w[0],w[1],6,9)}}
 city();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(city,200)});addEventListener('load',city);
 if(!calm)setInterval(function(){if(scrollY<innerHeight&&!document.hidden)blink()},420);
