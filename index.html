@@ -314,14 +314,14 @@ function hide(){var on=veil.classList.toggle('on');vb.setAttribute('aria-pressed
  $('#veilText').textContent=on?'Вместо ников стоят номера: в списке, в карточке и в журнале. Экран бота закрыт, поля с логином и почтой спрятаны. Нажмите ещё раз, и всё вернётся.':'Функция выключена: в программе видны ники, журнал и экран, на котором бот ходит по страницам. На этом снимке ники и город размыты.'}
 vb.addEventListener('click',hide);$('.spot').addEventListener('click',hide);
 /* экран бота: настоящие страницы игры, бот переходит с одной на другую */
-var way=[{p:1},{p:2,log:'Доставили посетителей: 1'},{p:1},{p:3,log:'Выложить товар: выполнено, обработано этажей 1.'},{p:4,log:'Получили награду: личное задание.'}];
+var way=[{p:1,log:'Собрать выручку: выполнено, обработано этажей 24.'},{p:3,log:'Выложить товар: выполнено, обработано этажей 23.'},{p:2,log:'Доставили посетителей: 2'},{p:4,log:'Рыбалка: поймано 5 рыб, 9,5 кг'},{p:1,log:'Получили награду: личное задание.'},{p:1},{p:1}];
 way.forEach(function(w){new Image().src='i/p'+w.p+'.webp'});
 function at(d){return new Date(Date.now()-d*1000).toTimeString().slice(0,8)}
-var lines=[],k=0;[31,24,16,9,3].forEach(function(d,i){lines.push([at(d),['Собрать выручку: выполнено, обработано этажей 3.','Доставили посетителей: 2','Получили награду: коллекция города.','Выложить товар: выполнено, обработано этажей 2.','Доставили посетителей: 1'][i]])});
+var lines=[],k=0;
 var live=$$('[data-live]').map(function(w){var a=new Image(),b=document.createElement('div'),z=w.querySelector('.after');a.className='scr';a.alt='';b.className='log';
  b.setAttribute('aria-hidden','true');w.insertBefore(a,z);w.insertBefore(b,z);return[a,b]});
 function show(){live.forEach(function(l){l[0].src='i/p'+way[k].p+'.webp';l[1].innerHTML=lines.map(function(n){return'<div><span>'+n[0]+'</span>✔ '+n[1]+'</div>'}).join('')})}
-function step(){if(document.hidden)return;if(way[k].log){lines.push([at(0),way[k].log]);if(lines.length>15)lines.shift()}k=(k+1)%way.length;show()}
+function step(){if(document.hidden)return;if(way[k].log)lines.push([at(0),way[k].log]);k++;if(k===way.length){k=0;lines=[]}show()}
 show();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(step,1900);
 /* лифт едет вместе с прокруткой */
 var cab=$('#cab'),shaft=$('.lift'),fl=$$('[data-floor]');
