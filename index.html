@@ -70,6 +70,29 @@ h1{grid-column:1/-1;max-width:9.5em;font-weight:900;font-size:clamp(58px,10vw,14
 .pick button[aria-pressed=true]{background:var(--glow);color:#1b1503;border-color:var(--glow);border-left-color:var(--c)}
 .themes img{border-radius:8px;border:1px solid #4964b3;width:100%;aspect-ratio:16/9;background:#0b1638}
 
+.win{position:relative;container-type:inline-size}
+.win img{width:100%;aspect-ratio:16/9}
+.scr{position:absolute;left:44.81%;top:43.78%;width:21.88%;height:49.7%;overflow:hidden;background:#052f5e;color:#e9f0ff;font-size:.5vw;font-size:.9cqw;line-height:1.3}
+.scr>*{display:flex;align-items:center;gap:.6em;padding:.5em .7em;border-bottom:.08em solid #0d4279}
+.scr .hd{justify-content:space-between;background:#164a86;padding:.4em .7em}
+.scr .hd b{font-size:1.15em}.scr .hd span{white-space:nowrap;font-size:.92em}
+.scr .coin,.scr .buck{display:inline-block;width:.8em;height:.8em;margin:0 .25em 0 .5em;border-radius:50%;background:#f4b63d;vertical-align:-.05em}
+.scr .buck{border-radius:.12em;height:.55em;background:#4fb75a;vertical-align:.08em}
+.scr .big{justify-content:center;background:#1a4f8d;font-size:1.15em;margin:.4em;border:0;border-radius:.3em}
+.scr .ic{flex:none;width:2.9em;height:2.9em;border-radius:.3em;border:.12em solid #c8d7f5;background:repeating-linear-gradient(90deg,transparent 0 .28em,rgba(5,30,70,.75) .28em .52em),repeating-linear-gradient(var(--k,#ffcf73) 0 .42em,rgba(5,30,70,.75) .42em .7em)}
+.scr em{font-style:normal;display:block;color:#c9b2ff;font-size:1.08em}.scr u{color:#e3d6ff}
+.scr .tap{background:rgba(255,197,89,.3);box-shadow:inset 0 0 0 .16em var(--lamp)}
+.log{position:absolute;left:68.6%;top:36.9%;width:30%;height:45.4%;overflow:hidden;font-size:.45vw;font-size:.8cqw;line-height:1.8;color:#4fdc98}
+.log span{color:#a49cc4;font-size:.86em;margin-right:.9em}
+.veil{margin-top:44px;border-radius:8px;overflow:hidden;border:1px solid #4964b3;background:#0b1638}
+.veil .after{position:absolute;inset:0;clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
+.veil.on .after{clip-path:inset(0)}
+.spot{position:absolute;left:81.3%;top:7.3%;width:7%;height:4.1%;padding:0;border:2px solid var(--lamp);border-radius:7px;background:rgba(255,197,89,.14);cursor:pointer;animation:ring 1.9s ease-out infinite}
+.veil.on .spot{animation:none}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,197,89,.75)}70%,100%{box-shadow:0 0 0 20px rgba(255,197,89,0)}}
+.veil-row{display:flex;align-items:center;gap:16px 28px;margin-top:22px;flex-wrap:wrap}
+.veil-row .btn{border:0;cursor:pointer;min-width:220px;align-items:center}
+.veil-row p{flex:1 1 380px;color:#d2dcfa;max-width:62ch}
 .get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .get>div{padding:30px;display:flex;flex-direction:column;gap:10px}
 .get>div+div{border-left:1px solid var(--line)}
@@ -112,17 +135,18 @@ details>div{padding:0 0 24px;color:#d2dcfa;max-width:72ch}
  .two,.get,.steps,.themes{grid-template-columns:minmax(0,1fr)}
  .get>div+div{border-left:0;border-top:1px solid var(--line)}
  .pick{flex-direction:row;flex-wrap:wrap}.pick button{font-size:17px;padding:11px 14px}
+ .veil{overflow-x:auto}.veil .win{width:300%}.spot{display:none}
  .themes img{order:-1}.go .btn{width:100%}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spot{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="roof" data-floor="6">
+<header class="roof" data-floor="7">
  <canvas id="sky" aria-hidden="true"></canvas>
  <div class="wrap">
   <div class="top"><img src="i/logo.webp" alt="" width="52" height="52"><b>Nebo Control</b>
-   <nav><a href="#work">Что умеет</a><a href="#themes">Темы</a><a href="#get">Скачать</a><a href="#guide">Инструкция</a><a href="#lobby">Контакты</a></nav></div>
+   <nav><a href="#work">Что умеет</a><a href="#hide">Скрыть ники</a><a href="#themes">Темы</a><a href="#get">Скачать</a><a href="#guide">Инструкция</a><a href="#lobby">Контакты</a></nav></div>
   <div class="hero">
    <h1>Башня работает, пока вы заняты</h1>
    <div class="hero-text">
@@ -130,13 +154,13 @@ details>div{padding:0 0 24px;color:#d2dcfa;max-width:72ch}
     <div class="go"><a class="btn" id="main" data-get="win" href="https://github.com/1goguscz2003-wq/NeboControl-Releases/releases/download/v2.7.24/NeboControl-2.7.24.exe"><span id="mainName">Скачать для Windows</span><small id="mainInfo">версия 2.7.24, 98 МБ</small></a>
     <a class="alt" href="#get">Другие версии</a></div>
    </div>
-   <div class="shot"><img src="i/sakura.webp" width="1500" height="843" alt="Окно Nebo Control: список аккаунтов, статистика, задания в работе и журнал" fetchpriority="high"></div>
+   <div class="shot"><div class="win" data-live><img src="i/sakura.webp" width="1600" height="900" alt="Окно Nebo Control: список аккаунтов, статистика, задания, экран бота и журнал" fetchpriority="high"></div></div>
   </div>
  </div>
 </header>
 
 <main class="house">
-<section class="floor" id="work" data-floor="5"><div class="wrap">
+<section class="floor" id="work" data-floor="6"><div class="wrap">
  <h2>Всё, что вы делали руками</h2>
  <p class="lead">Отметьте нужное галочками. Бот делает только то, что вы включили.</p>
  <div class="rows">
@@ -150,14 +174,29 @@ details>div{padding:0 0 24px;color:#d2dcfa;max-width:72ch}
  </div>
 </div></section>
 
-<section class="floor" data-floor="4"><div class="wrap">
+<section class="floor" data-floor="5"><div class="wrap">
  <h2>Управляете вы, а не бот</h2>
  <div class="two">
   <div><h3>Баксы под замком</h3><p>Всё, что тратит баксы, лежит в отдельном разделе. Можно задать дневной предел и остаток, ниже которого бот не опустится.</p></div>
   <div><h3>Видно, почему не сделал</h3><p>Кнопка «Почему не сделал» простыми словами объясняет, что помешало: нет задания, выключена галочка или не хватает монет.</p></div>
   <div><h3>Много аккаунтов сразу</h3><p>Аккаунты работают параллельно, у каждого могут быть свои настройки. Статистика и журнал ведутся по каждому.</p></div>
+  <div><h3>Виден каждый шаг</h3><p>На экране бота видно, как он ходит по страницам игры. Для этого галочка «Навигация параллельно» должна быть снята.</p></div>
+  <div><h3>Базы аккаунтов</h3><p>Разложите аккаунты по базам: для фарма, заданий, прокачки, ивентов. Настройки базы общие, меняете один раз для всех.</p></div>
   <div><h3>Обновляется сам</h3><p>Новая версия ставится автоматически, настройки и аккаунты остаются на месте. Это можно выключить.</p></div>
  </div>
+</div></section>
+
+<section class="floor" id="hide" data-floor="4"><div class="wrap">
+ <h2>Показывайте башню, а не ники</h2>
+ <p class="lead">Снимаете экран для друзей, просите помощи в чате или записываете видео? Одна кнопка прячет всё личное. Попробуйте прямо в этом окне.</p>
+ <div class="veil" id="veil"><div class="win" data-live>
+  <img src="i/sakura.webp" width="1600" height="900" loading="lazy" alt="Окно программы, функция «Скрыть ники» выключена">
+  <img class="after" src="i/hidden.webp" width="1600" height="900" loading="lazy" alt="То же окно: вместо ников номера, экран игры закрыт">
+  <button class="spot" type="button" tabindex="-1" aria-hidden="true"></button>
+ </div></div>
+ <div class="veil-row"><button class="btn" id="veilBtn" type="button" aria-pressed="false">Скрыть ники</button>
+ <p id="veilText" aria-live="polite">Функция выключена: в программе видны ники, журнал и экран, на котором бот ходит по страницам. На этом снимке ники и город размыты.</p></div>
+ <p class="sum">Аккаунты и числа на снимках вымышлены.</p>
 </div></section>
 
 <section class="floor" id="themes" data-floor="3"><div class="wrap">
@@ -215,10 +254,10 @@ details>div{padding:0 0 24px;color:#d2dcfa;max-width:72ch}
  <h2>Заходите в гости</h2>
  <p class="lead">Новости, помощь и живое общение игроков.</p>
  <div class="door"><a href="https://t.me/NeboControl">Канал в Telegram</a><a href="https://t.me/NeboControlChat">Чат в Telegram</a><a href="https://t.me/nebo_control_lic_bot">Бот для привязки</a><a href="https://vk.ru/club168423661">Группа ВКонтакте</a></div>
- <p class="legal">Nebo Control — неофициальная программа. Она не связана с создателями игры «Небоскрёбы» и сайта nebo.mobi.</p>
+ <p class="legal">Nebo Control — неофициальная программа. Она не связана с создателями игры «Небоскрёбы» и сайта nebo.mobi. Аккаунты и числа на снимках программы вымышлены.</p>
 </div></footer>
 
-<div class="lift" aria-hidden="true"><a href="#work" tabindex="-1" id="cab">6</a></div>
+<div class="lift" aria-hidden="true"><a href="#work" tabindex="-1" id="cab">7</a></div>
 
 <script>
 (function(){
@@ -255,9 +294,32 @@ var tn={sakura:'Sakura Glass',rain:'Дождь за стеклом',aurora:'Nebo
 $$('.pick button').forEach(function(b){b.addEventListener('click',function(){
  $$('.pick button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var i=$('#look');i.src='i/'+b.dataset.t+'.webp';i.alt='Программа в теме '+tn[b.dataset.t];
 })});
+/* «Скрыть ники» */
+var veil=$('#veil'),vb=$('#veilBtn');
+function hide(){var on=veil.classList.toggle('on');vb.setAttribute('aria-pressed',on);vb.textContent=on?'Показать ники':'Скрыть ники';
+ $('#veilText').textContent=on?'Вместо ников стоят номера: в списке, в карточке и в журнале. Экран бота закрыт, поля с логином и почтой спрятаны. Нажмите ещё раз, и всё вернётся.':'Функция выключена: в программе видны ники, журнал и экран, на котором бот ходит по страницам. На этом снимке ники и город размыты.'}
+vb.addEventListener('click',hide);$('.spot').addEventListener('click',hide);
+/* экран бота: тот же аккаунт, что первым в списке и в карточке */
+var A={floors:70,coins:"3'482'917'560'214",bucks:"112'811"},T=A.floors;
+var top3=[['big','Новый '+(T+1)+' этаж'],['#ff9f6b',T+'. Оргтехника','Собрать выручку'],['#8fd0ff','1. Гостиница','Биржа труда'],['#ffcf73','0. Вестибюль','Поднять на лифте']];
+var way=[{t:'Главная',r:top3,tap:1,log:'Собрали выручку: '+T+' этаж'},
+ {t:T+' этаж',r:[['#ff9f6b',T+'. Оргтехника','Выручка собрана'],['#7fdc8a','Мониторы','Выложить товар'],['#7fdc8a','Ноутбуки','Товар закуплен'],['#7fdc8a','Принтеры','Товар закуплен']],tap:1,log:'Выложили товар: '+T+' этаж'},
+ {t:'Главная',r:top3,tap:3},
+ {t:'Лифт',r:[['big','Посетитель едет на 43 этаж'],['#ffcf73','Лифт','Поднять на 43 этаж'],['#8fd0ff','Чаевые','Получены']],tap:1,log:'Доставили посетителя: 43 этаж'},
+ {t:'Задания',r:[['#7fdc8a','Личное задание','Забрать награду'],['#8fd0ff','Городское задание','40 из 150'],['#c9a2ff','Коллекция','Выполняется']],tap:0,log:'Получили награду: личное задание'},
+ {t:'Лабиринт',r:[['big','Комната 3 из 10'],['#c9a2ff','Первая дверь','Открыть'],['#c9a2ff','Вторая дверь','Открыть'],['#c9a2ff','Третья дверь','Открыть']],tap:2,log:'Лабиринт: прошли комнату 3'}];
+function page(k,tap){var w=way[k];return '<div class="hd"><b>'+w.t+'</b><span><i class="coin"></i>'+A.coins+'<i class="buck"></i>'+A.bucks+'</span></div>'+w.r.map(function(q,i){
+ return q[0]==='big'?'<div class="big">'+q[1]+'</div>':'<div class="'+(tap&&i===w.tap?'tap':'')+'"><i class="ic" style="--k:'+q[0]+'"></i><span><em>'+q[1]+'</em><u>'+q[2]+'</u></span></div>'}).join('')}
+function at(d){return new Date(Date.now()-d*1000).toTimeString().slice(0,8)}
+var lines=[],k=0,down=false;[19,14,11,7,2].forEach(function(d,i){lines.push([at(d),way.filter(function(w){return w.log})[i].log])});
+var live=$$('[data-live]').map(function(w){var a=document.createElement('div'),b=document.createElement('div'),z=w.querySelector('.after');a.className='scr';b.className='log';
+ a.setAttribute('aria-hidden','true');b.setAttribute('aria-hidden','true');w.insertBefore(a,z);w.insertBefore(b,z);return[a,b]});
+function show(){live.forEach(function(l){l[0].innerHTML=page(k,down);l[1].innerHTML=lines.map(function(n){return'<div><span>'+n[0]+'</span>✔ '+n[1]+'</div>'}).join('')})}
+function step(){if(document.hidden)return;if(!down)down=true;else{down=false;if(way[k].log){lines.push([at(0),way[k].log]);if(lines.length>15)lines.shift()}k=(k+1)%way.length}show()}
+show();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(step,1000);
 /* лифт едет вместе с прокруткой */
 var cab=$('#cab'),shaft=$('.lift'),fl=$$('[data-floor]');
-function ride(){var e=document.documentElement,p=e.scrollTop/Math.max(1,e.scrollHeight-innerHeight),mid=innerHeight*.5,n=6;
+function ride(){var e=document.documentElement,p=e.scrollTop/Math.max(1,e.scrollHeight-innerHeight),mid=innerHeight*.5,n=7;
  fl.forEach(function(f){if(f.getBoundingClientRect().top<mid)n=f.dataset.floor});if(p>.99)n=0;
  cab.textContent=n;cab.style.transform='translateY('+p*(shaft.clientHeight-64)+'px)'}
 addEventListener('scroll',ride,{passive:true});addEventListener('resize',ride);ride();
