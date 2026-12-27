@@ -143,12 +143,12 @@ details p+p{margin-top:12px}.lit .book{margin-top:26px}
 .lit .get{background:#fff}.lit .get p{color:#27356b}.lit .get .mine{background:#dfe7ff}.lit .get>div:not(.mine) .btn{color:#8a3d05}.lit .count{color:#27356b}
 .lit .btn{--lamp:#ffc559}.lit .get>div:not(.mine) .btn{box-shadow:0 0 0 2px #b4520a inset}
 .lit .note{background:#ffe6ac}
-.invite{position:fixed;z-index:20;right:24px;bottom:24px;width:min(430px,100vw - 32px);max-height:calc(100vh - 32px);overflow:auto;padding:30px 30px 26px;background:#fff;color:#101d4a;border-radius:14px;box-shadow:0 24px 90px rgba(3,8,32,.6);border-top:10px solid #ffc559;opacity:0;transform:translateY(60px);visibility:hidden;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .4s,visibility 0s .7s}
-.invite.on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
-.invite h3{font-size:38px;line-height:.98;padding-right:34px}.invite p{margin-top:12px;color:#27356b}.invite ul{margin:14px 0 20px;padding-left:20px}.invite li+li{margin-top:6px}
-.invite .btn{width:100%;align-items:center;box-shadow:none}.invite small a,.invite a.vk{color:#1b46c4}.invite a.vk{display:block;margin-top:14px;text-align:center;font-size:16px}
-.invite .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;font:400 30px/1 B,sans-serif;color:#33427a;cursor:pointer}
-@media(max-width:600px){.invite{right:16px;bottom:16px;padding:24px 22px 20px}}
+.invite{position:fixed;z-index:20;top:14px;left:50%;width:min(1000px,100vw - 28px);display:grid;grid-template-columns:1fr auto;gap:4px 28px;align-items:center;padding:20px 66px 20px 28px;background:#fff;color:#101d4a;border-radius:14px;box-shadow:0 24px 80px rgba(3,8,32,.6);border-bottom:8px solid #ffc559;opacity:0;transform:translate(-50%,-130%);visibility:hidden;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .3s,visibility 0s .6s}
+.invite.on{opacity:1;transform:translate(-50%,0);visibility:visible;transition-delay:0s}
+.invite h3{font-size:34px;line-height:1}.invite p{margin-top:6px;color:#27356b;line-height:1.4}.invite p a{color:#1b46c4}
+.invite .btn{align-items:center;box-shadow:none;white-space:nowrap}
+.invite .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font:400 30px/1 B,sans-serif;color:#33427a;cursor:pointer}
+@media(max-width:700px){.invite{top:8px;grid-template-columns:1fr;padding:14px 16px;gap:10px}.invite h3{font-size:26px;padding-right:36px}.invite p{font-size:15px;line-height:1.3;margin-top:4px}.invite .btn{min-height:46px;padding:6px;font-size:24px}}
 /* праздник */
 .fest{position:relative;overflow:hidden;background:linear-gradient(#081033,#16296a);padding:96px 0 90px;border-bottom:12px solid #0e1c49}
 .fest canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -304,12 +304,10 @@ h1 span{display:inline-block;white-space:nowrap}
 
 
 <aside class="invite" id="invite" aria-label="Приглашение в чат">
- <button class="x" type="button" aria-label="Закрыть">×</button>
- <h3>Пока качается, загляните к нам</h3>
- <p>В чате сидят игроки, которые сами пользуются ботом каждый день. Застряли на настройке — просто спросите.</p>
- <ul><li>подскажут, что включить под ваш аккаунт;</li><li>о новых версиях и ивентах узнаете первыми;</li><li>можно предложить свою идею для бота.</li></ul>
+ <div><h3>Заходите в наш чат</h3>
+ <p>Там игроки, которые сами пользуются ботом: помогут с настройкой и подскажут, что включить. Нет Telegram? <a href="https://vk.ru/club168423661" target="_blank" rel="noopener">Мы ВКонтакте</a></p></div>
  <a class="btn" href="https://t.me/NeboControlChat" target="_blank" rel="noopener">Зайти в чат</a>
- <a class="vk" href="https://vk.ru/club168423661" target="_blank" rel="noopener">Не открывается Telegram? Мы есть ВКонтакте</a>
+ <button class="x" type="button" aria-label="Закрыть">×</button>
 </aside>
 <script>
 (function(){
@@ -389,10 +387,10 @@ if(window.EVENT){fest.hidden=false;$$('[data-year]').forEach(function(q){q.textC
  var burst=function(){if(fw.width!==fest.clientWidth){fw.width=fest.clientWidth;fw.height=fest.clientHeight}var X=fw.width*(.12+Math.random()*.76),Y=fw.height*(.12+Math.random()*.4),q=C[Math.random()*6|0],w=C[Math.random()*6|0];for(var i=0;i<90;i++){var a=i/90*6.283,v=2.2+Math.random()*4.2;sp.push({x:X,y:Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%3?q:w})}if(!run)run=requestAnimationFrame(fire)};
  var salute=function(){[0,260,520,900,1300].forEach(function(d){setTimeout(burst,d)})};$('#boom').addEventListener('click',salute);
  if(!quiet)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){salute();o.disconnect()}},{threshold:.45}).observe(fest)}
-/* приглашение: только после скачивания и только один раз */
-var inv=$('#invite'),asked=false;try{asked=localStorage.getItem('nc-chat')==='1'}catch(e){}
+/* приглашение: сверху, вместе с выбором версии, один раз за заход */
+var inv=$('#invite'),asked=false;
 function bye(){inv.classList.remove('on')}
-$$('[data-get]').forEach(function(a){a.addEventListener('click',function(){if(asked)return;asked=true;try{localStorage.setItem('nc-chat','1')}catch(e){}setTimeout(function(){inv.classList.add('on')},2200)})});
+$$('#main,[data-get]').forEach(function(a){a.addEventListener('click',function(){if(!asked){asked=true;inv.classList.add('on')}})});
 $$('#invite .x,#invite a').forEach(function(a){a.addEventListener('click',bye)});document.addEventListener('keydown',function(e){if(e.key==='Escape')bye()});
 /* «Скрыть ники» */
 var veil=$('#veil'),vb=$('#veilBtn');
