@@ -128,6 +128,23 @@ details>div{padding:0 0 24px;color:#d2dcfa;max-width:72ch}
 /* Лифт */
 .lift{position:fixed;right:22px;top:14vh;height:72vh;width:58px;z-index:5;border-inline:2px solid rgba(150,175,240,.35)}
 .lift a{position:absolute;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:center;background:var(--glow);color:#1b1503;font:900 40px/1 D,sans-serif;text-decoration:none;border-radius:4px;box-shadow:0 0 34px rgba(255,205,110,.55);top:0;will-change:transform}
+/* двери лифта, свет в буквах, погода */
+.floor .wrap{position:relative;z-index:1}
+.air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.js .floor{overflow:hidden}
+.js .floor:before,.js .floor:after{content:"";position:absolute;z-index:3;top:0;bottom:0;width:50.1%;pointer-events:none;transition:transform .9s cubic-bezier(.72,0,.18,1)}
+.js .floor:before{left:0;background:linear-gradient(90deg,#0b1840,#1b3379 97%,#ffe6ac 99.4%)}
+.js .floor:after{right:0;background:linear-gradient(270deg,#0b1840,#1b3379 97%,#ffe6ac 99.4%)}
+.js .floor.in:before{transform:translateX(-102%)}.js .floor.in:after{transform:translateX(102%)}
+.js .row i{transform:scaleY(0);transform-origin:top;transition:transform .55s cubic-bezier(.2,.8,.2,1) calc(.45s + var(--n,0)*.08s)}.js .in .row i{transform:none}
+h1 span{display:inline-block;white-space:nowrap}
+.js h1 i{font-style:normal;display:inline-block;animation:lamp 1.1s var(--d) both}
+@keyframes lamp{0%{opacity:.07}12%{opacity:1;color:#ffdf94;text-shadow:0 0 46px #ffb52e}20%{opacity:.22;text-shadow:none}34%{opacity:1;color:#ffe6ac;text-shadow:0 0 34px #ffb52e}100%{opacity:1}}
+.hero{perspective:1500px}
+.shot{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-origin:50% 100%;transition:transform .35s ease-out}
+.js .shot{animation:rise 1.25s cubic-bezier(.16,1,.3,1) .5s backwards}
+@keyframes rise{from{transform:translateY(105%)}}
+#themes{background:var(--tint,#2a1546);transition:background .9s}
 @media(max-width:1340px){.lift{display:none}}
 @media(max-width:900px){
  body{font-size:17px}.top nav{display:none}
@@ -268,6 +285,25 @@ details>div{padding:0 0 24px;color:#d2dcfa;max-width:72ch}
 
 <script>
 (function(){
+var quiet=matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window);
+if(!quiet){document.documentElement.classList.add('js');
+ var h=document.querySelector('h1'),txt=h.textContent;h.setAttribute('aria-label',txt);
+ h.innerHTML=txt.split(' ').map(function(w){return'<span aria-hidden="true">'+w.split('').map(function(c){return'<i style="--d:'+(Math.random()*.85).toFixed(2)+'s">'+c+'</i>'}).join('')+'</span>'}).join(' ');
+ var io=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -22% 0px'});
+ document.querySelectorAll('.floor').forEach(function(f){io.observe(f)});document.querySelectorAll('.row').forEach(function(q,i){q.style.setProperty('--n',i)});}
+/* погода: лепестки, дождь, звёзды, сияние */
+function weather(box,mode){if(quiet)return{set:function(){}};var c=document.createElement('canvas'),x=c.getContext('2d'),W,H,p=[],on=0,id;c.className='air';box.insertBefore(c,box.querySelector('.wrap'));
+ function seed(){p=[];for(var i=0,n={petals:W/42,rain:W/8,stars:W/7,aurora:5}[mode]|0;i<n;i++)p.push({x:Math.random()*W,y:Math.random()*H,s:.4+Math.random(),a:Math.random()*6.28})}
+ function fit(){W=c.width=box.clientWidth;H=c.height=box.clientHeight;seed()}
+ function draw(t){x.clearRect(0,0,W,H);p.forEach(function(o,i){
+  if(mode==='petals'){o.y+=.4+o.s*.8;o.x+=Math.sin(t/900+o.a)*.8+.4;x.save();x.translate(o.x,o.y);x.rotate(t/1400+o.a);x.scale(1,.3+.7*Math.abs(Math.sin(t/800+o.a)));x.fillStyle='rgba(255,'+(150+o.s*40|0)+',205,.8)';x.beginPath();x.ellipse(0,0,4+o.s*5,2.5+o.s*3,0,0,6.3);x.fill();x.restore()}
+  else if(mode==='rain'){o.y+=12+o.s*10;o.x-=2;x.strokeStyle='rgba(200,218,255,'+(.12+o.s*.16)+')';x.beginPath();x.moveTo(o.x,o.y);x.lineTo(o.x+2.6,o.y-14-o.s*12);x.stroke()}
+  else if(mode==='stars'){o.x-=o.s*.12;x.globalAlpha=.2+.8*Math.abs(Math.sin(t/1200+o.a));x.fillStyle=i%5?'#fff':'#c79bff';x.beginPath();x.arc(o.x,o.y,o.s*1.3,0,6.3);x.fill();x.globalAlpha=1}
+  else{var X=W*(.5+.55*Math.sin(t/5200+o.a)),Y=H*(.25+.12*i),g=x.createRadialGradient(X,Y,0,X,Y,W*.34);g.addColorStop(0,i%2?'rgba(40,235,190,.17)':'rgba(70,150,255,.19)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+  if(o.y>H+30){o.y=-20;o.x=Math.random()*W}if(o.x<-20)o.x=W+10;if(o.x>W+20)o.x=-10});if(on)id=requestAnimationFrame(draw)}
+ new IntersectionObserver(function(e){on=e[0].isIntersecting;cancelAnimationFrame(id);if(on)id=requestAnimationFrame(draw)}).observe(box);addEventListener('resize',fit);fit();return{set:function(m){mode=m;seed()}}}
+var roof=document.querySelector('.roof');weather(roof,'petals');var air=weather(document.querySelector('#themes'),'petals');
+if(!quiet&&matchMedia('(pointer:fine)').matches)roof.addEventListener('pointermove',function(e){var q=document.querySelector('.shot').style;q.setProperty('--ry',((e.clientX/innerWidth-.5)*8).toFixed(2)+'deg');q.setProperty('--rx',((.5-e.clientY/innerHeight)*5).toFixed(2)+'deg')});
 var R='1goguscz2003-wq/NeboControl-Releases',$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
 var ua=navigator.userAgent,os=/Android/i.test(ua)?'apk':/Windows NT 6\.[01]/.test(ua)?'win7':/Windows NT/.test(ua)?'win':'';
 var link={},size={win:'98 МБ',win7:'30 МБ',apk:'82 МБ'},ver='2.7.24';
@@ -299,7 +335,8 @@ $$('[data-get]').forEach(function(a){a.addEventListener('click',function(){
 })});
 var tn={sakura:'Sakura Glass',rain:'Дождь за стеклом',aurora:'Nebo Aurora',cosmos:'Космос',city:'Город в сакуре'};
 $$('.pick button').forEach(function(b){b.addEventListener('click',function(){
- $$('.pick button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var i=$('#look');i.src='i/'+b.dataset.t+'.webp';i.alt='Программа в теме '+tn[b.dataset.t];
+ $$('.pick button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});var i=$('#look'),k=b.dataset.t;i.onload=function(){if(!quiet&&i.animate)i.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:650,easing:'cubic-bezier(.6,0,.2,1)'})};i.src='i/'+k+'.webp';
+ $('#themes').style.setProperty('--tint',{sakura:'#2a1546',rain:'#1b222e',aurora:'#062b3c',cosmos:'#180a35',city:'#22406f'}[k]);air.set({sakura:'petals',rain:'rain',aurora:'aurora',cosmos:'stars',city:'petals'}[k]);i.alt='Программа в теме '+tn[b.dataset.t];
 })});
 /* «Скачать»: из-за кнопки выезжают три версии, подходящая ближе всех */
 var pull=$('#pull'),mb=$('#main');
@@ -324,13 +361,13 @@ function show(){live.forEach(function(l){l[0].src='i/p'+way[k].p+'.webp';l[1].in
 function step(){if(document.hidden)return;if(way[k].log)lines.push([at(0),way[k].log]);k++;if(k===way.length){k=0;lines=[]}show()}
 show();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(step,1900);
 /* лифт едет вместе с прокруткой */
-var cab=$('#cab'),shaft=$('.lift'),fl=$$('[data-floor]');
+var c,cab=$('#cab'),shaft=$('.lift'),fl=$$('[data-floor]');
 function ride(){var e=document.documentElement,p=e.scrollTop/Math.max(1,e.scrollHeight-innerHeight),mid=innerHeight*.5,n=7;
  fl.forEach(function(f){if(f.getBoundingClientRect().top<mid)n=f.dataset.floor});if(p>.99)n=0;
- cab.textContent=n;cab.style.transform='translateY('+p*(shaft.clientHeight-64)+'px)'}
+ if(cab.textContent!==String(n)&&!quiet&&cab.animate)cab.animate([{scale:1},{scale:1.22},{scale:1}],{duration:380});cab.textContent=n;c&&!quiet&&(c.style.transform='translateY('+e.scrollTop*.09+'px)');cab.style.transform='translateY('+p*(shaft.clientHeight-64)+'px)'}
 addEventListener('scroll',ride,{passive:true});addEventListener('resize',ride);ride();
 /* ночной город: окна загораются и гаснут */
-var c=$('#sky'),x=c.getContext('2d'),W,H,win=[],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+c=$('#sky');var x=c.getContext('2d'),W,H,win=[],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function city(){var b=c.parentNode.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,1.5);W=b.width;H=b.height;c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0);win=[];
  var s=11,r=function(){s=(s*16807)%2147483647;return s/2147483647};
  var no=$$('h1,.hero-text').map(function(e){var q=e.getBoundingClientRect();return[q.left-b.left-18,q.top-b.top-14,q.right-b.left+18,q.bottom-b.top-6]});
