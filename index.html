@@ -139,6 +139,16 @@ details>div{padding:0 0 24px;color:#d2dcfa;max-width:72ch}
 .warn{margin-top:34px;padding:20px 24px;background:#ffd98a;border-radius:8px;max-width:78ch}
 details p+p{margin-top:12px}.lit .book{margin-top:26px}
 @media(max-width:900px){.tab th,.tab td{display:block;width:auto;padding:14px 18px}.tab th{border:0;padding-bottom:0}.tab td{padding-top:5px}}
+/* приглашение в чат, один раз после скачивания */
+.lit .get{background:#fff}.lit .get p{color:#27356b}.lit .get .mine{background:#dfe7ff}.lit .get>div:not(.mine) .btn{color:#8a3d05}.lit .count{color:#27356b}
+.lit .btn{--lamp:#ffc559}.lit .get>div:not(.mine) .btn{box-shadow:0 0 0 2px #b4520a inset}
+.lit .note{background:#ffe6ac}
+.invite{position:fixed;z-index:20;right:24px;bottom:24px;width:min(430px,100vw - 32px);max-height:calc(100vh - 32px);overflow:auto;padding:30px 30px 26px;background:#fff;color:#101d4a;border-radius:14px;box-shadow:0 24px 90px rgba(3,8,32,.6);border-top:10px solid #ffc559;opacity:0;transform:translateY(60px);visibility:hidden;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .4s,visibility 0s .7s}
+.invite.on{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+.invite h3{font-size:38px;line-height:.98;padding-right:34px}.invite p{margin-top:12px;color:#27356b}.invite ul{margin:14px 0 20px;padding-left:20px}.invite li+li{margin-top:6px}
+.invite .btn{width:100%;align-items:center;box-shadow:none}.invite small a,.invite a.vk{color:#1b46c4}.invite a.vk{display:block;margin-top:14px;text-align:center;font-size:16px}
+.invite .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;font:400 30px/1 B,sans-serif;color:#33427a;cursor:pointer}
+@media(max-width:600px){.invite{right:16px;bottom:16px;padding:24px 22px 20px}}
 /* праздник */
 .fest{position:relative;overflow:hidden;background:linear-gradient(#081033,#16296a);padding:96px 0 90px;border-bottom:12px solid #0e1c49}
 .fest canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -187,7 +197,7 @@ h1 span{display:inline-block;white-space:nowrap}
  <canvas id="sky" aria-hidden="true"></canvas>
  <div class="wrap">
   <div class="top"><img src="i/logo.webp" alt="" width="52" height="52"><b>Nebo Control</b>
-   <nav><a href="#work">Что умеет</a><a href="#hide">Скрыть ники</a><a href="#themes">Темы</a><a href="#get">Скачать</a><a href="#guide">Инструкция</a><a href="#presets">Пресеты</a><a href="#lobby">Контакты</a></nav></div>
+   <nav><a href="#work">Что умеет</a><a href="#hide">Скрыть ники</a><a href="#themes">Темы</a><a href="#get">Скачать</a><a href="#lobby">Контакты</a></nav></div>
   <div class="hero">
    <h1>Башня работает, пока вы заняты</h1>
    <div class="hero-text">
@@ -269,7 +279,7 @@ h1 span{display:inline-block;white-space:nowrap}
  </div>
 </div></section>
 
-<section class="floor" id="get" data-floor="2"><div class="wrap">
+<section class="floor lit" id="get" data-floor="2"><div class="wrap">
  <h2>Скачать Nebo Control</h2>
  <p class="lead">Всегда последняя версия: сейчас <span id="ver">2.7.24</span>. Файл начнёт скачиваться сразу, вы останетесь на этой странице.</p>
  <p class="count" id="count"><b id="cnt">330</b>скачиваний за всё время, вместе с обновлениями</p>
@@ -282,39 +292,7 @@ h1 span{display:inline-block;white-space:nowrap}
  <p class="sum" id="sum">Контрольная сумма файла для Windows (SHA-256): <code>ec070542b94438eaf5c6e909e03698465ed452cbf081eda6acf0b24e25b5a75e</code></p>
 </div></section>
 
-<!-- ИНСТРУКЦИЯ. Чтобы заполнить главу, замените текст между <div> и </div> внутри неё. -->
-<section class="floor lit" id="guide" data-floor="1"><div class="wrap">
- <h2>Инструкция</h2>
- <p class="lead">Пять шагов до первого запуска. Ниже — пресеты и где что находится.</p>
- <ol class="steps">
-  <li><b>Скачайте и откройте</b>Выберите версию для своего устройства этажом выше.</li>
-  <li><b>Добавьте аккаунт</b>На компьютере: ☰ Меню, раздел «Аккаунт», логин и пароль игры, кнопка «Войти». На телефоне: «＋ Аккаунт».</li>
-  <li><b>Выберите пресет</b>Для начала «★ Основа 5.1». Нажмите «Применить к этому аккаунту».</li>
-  <li><b>Проверьте галочки</b>Лишнее выключите, нужное добавьте. Бот делает только отмеченное.</li>
-  <li><b>Нажмите ▶</b>Поставьте галочку у аккаунта в списке и запустите. Всё сделанное видно в журнале.</li>
- </ol>
- <p class="lead">Привязка к Telegram не обязательна, бот работает и без неё. С ней открываются бонусы и магазин. Код даёт <a href="https://t.me/nebo_control_lic_bot">@nebo_control_lic_bot</a>, а вводят его в «Кабинете».</p>
 
- <h3 class="big" id="presets">Пресеты: все настройки одним нажатием</h3>
- <p class="lead">Пресет — это готовый набор галочек и чисел. В программе он называется «конфиг» или «КФГ». Вместо десятков функций вы выбираете один набор, и аккаунт сразу настроен.</p>
- <div class="tab"><table><caption>Готовые пресеты на компьютере</caption><tr><th scope="row">★ Основа 5.1 — всё бесплатное</th><td><b>Берите его, если сомневаетесь.</b> Выручка, товар, лифт, задания, лабиринт, награды, инвесторы. На задания, стройку и улучшения баксы не идут. Сам принимает приглашения в город и выселяет жителей ниже 9 уровня, кроме тех, что со знаком (+).</td></tr><tr><th scope="row">★ Только сбор</th><td>Самый спокойный: выручка, товар, лифт, награды и инвесторы. Задания сам не берёт, жителей не трогает.</td></tr><tr><th scope="row">★ Прокачка</th><td>«Основа» плюс рост за баксы: этажи до 50-го, улучшения, техника, места в гостинице, маркетинг и пиар. Оставляет на аккаунте не меньше 100 баксов.</td></tr><tr><th scope="row">★ Максимум</th><td>Включено почти всё: ивенты, стройка до 100-го этажа, директора, обучение. Баксы тратит, только когда их больше 1 000 000. Монеты тратит без предела, жителей ниже 9 уровня выселяет.</td></tr><tr><th scope="row">★ Пригласитель города</th><td>«Основа» плюс приглашения игроков в ваш город и должности новичкам. Нужны права в городе.</td></tr><tr><th scope="row">★🔒 Диагностика</th><td>Для проверки программы, закрыт паролем. Тратит баксы без всякой защиты, <b>на своём аккаунте не включайте</b>.</td></tr></table></div>
- <div class="two">
-  <div><h3>Как применить</h3><p>☰ Меню, раздел «Аккаунт», «Готовые наборы настроек». Выберите набор и решите, кому он нужен: «Применить к этому аккаунту», «Применить к отмеченным» или «Применить ко всем».</p></div>
-  <div><h3>Что изменится</h3><p>Прежние галочки аккаунта заменятся целиком, поэтому свои настройки сначала сохраните. Логин и пароль останутся. Работающий аккаунт останавливать не нужно: новое начнёт действовать со следующего цикла.</p></div>
-  <div><h3>Как сделать свой</h3><p>Настройте один аккаунт, введите название набора и нажмите «Сохранить новый». Теперь его можно поставить любому аккаунту. Логины и пароли в набор не попадают.</p></div>
-  <div><h3>Как поменять или убрать</h3><p>«Заменить выбранный» перезапишет ваш набор, «Удалить выбранный набор» уберёт его. Аккаунты сами не меняются, примените набор ещё раз. Готовые наборы со звёздочкой изменить нельзя.</p></div>
- </div>
- <p class="warn"><b>Перед запуском загляните в «Жители и гостиница».</b> Выселенного жителя вернуть нельзя. Если вы растите жителей сами, снимите галочки выселения.</p>
- <p class="lead"><b>На телефоне наборы проще:</b> «Базовый» (товары и выручка), «Ивенты», «Награды» и «Товары + ферма + награды». Свои наборы там тоже можно сохранять.</p>
-
- <h3 class="big" id="where">Где что находится</h3>
- <div class="tab"><table><caption>Главное окно на компьютере</caption><tr><th scope="row">▶ ⏸ ■ слева вверху</th><td>Запустить отмеченные аккаунты, поставить на паузу, остановить.</td></tr><tr><th scope="row">☰ Меню</th><td>Все настройки аккаунта по разделам: Аккаунт, За баксы, Башня, Лифт, Задания, Таймер, Ивенты, Награды, Жители и гостиница, Лабиринт, Город.</td></tr><tr><th scope="row">⌕ или Ctrl+F</th><td>Поиск настройки по слову. Наберите «лифт» или «гостиница».</td></tr><tr><th scope="row">Управление</th><td>Разовые команды для выбранного аккаунта. Сначала остановите его, потом отметьте функции и нажмите «Применить выбранные».</td></tr><tr><th scope="row">◈ Кабинет</th><td>Профиль, базы аккаунтов, нагрузка, мониторинг, магазин НС.</td></tr><tr><th scope="row">≡ Вид</th><td>Детальный, упрощённый или старый вид, а ещё темы.</td></tr><tr><th scope="row">⚙ справа вверху</th><td>Настройки самой программы: запуск вместе с Windows, работа в трее, автообновление, оформление.</td></tr><tr><th scope="row">Скрыть ники</th><td>Номера вместо ников, экран бота закрыт. Удобно для снимков.</td></tr><tr><th scope="row">❓ Почему не сделал</th><td>Под журналом. Показывает по каждой функции, сделана она или что помешало.</td></tr></table></div>
-
- <h3 class="big">Что за что отвечает</h3>
- <div class="book">
-<details><summary>Аккаунты, базы и вход</summary><div><p><b>Галочка у аккаунта</b> означает, что он участвует в общем запуске. Сама по себе она ничего не запускает.</p><p><b>База</b> — группа аккаунтов с общими настройками. Поменяли у одного, поменялось у всей базы. Перенести аккаунт: «В базу» над списком. Если вернуть его в «Свободные», вернутся и его собственные настройки.</p><p><b>Чем отличаются пресет и база?</b> Пресет копирует настройки один раз, дальше каждый аккаунт живёт сам. База держит настройки общими постоянно.</p><p><b>Вход через Одноклассники на компьютере:</b> выберите этот способ входа и нажмите «Войти». Откройте игру в браузере, нажмите по ней правой кнопкой, выберите «Просмотреть код фрейма», затем Ctrl+L и Ctrl+C. Программа сама заметит ссылку. Пароль от Одноклассников она не видит. Эту ссылку никому не отправляйте: по ней можно войти в ваш аккаунт.</p></div></details><details><summary>Башня и лифт</summary><div><p><b>Собирать выручку, выкладывать товар, закупать товар</b> — три разные галочки. Чтобы этажи работали без остановки, включите все три.</p><p><b>Стройка:</b> задайте, до какого этажа строить и чем платить, монетами или баксами.</p><p><b>Лифт</b> развозит посетителей и собирает чаевые. Отдельно решаете, звать ли новых посетителей.</p><p><b>Выкуп чаевых:</b> перед сменой игровых суток бот выкупает за монеты чаевые, которые не успел собрать. Для всех аккаунтов сразу это выключается в ⚙, «Работа программы».</p></div></details><details><summary>Задания и награды</summary><div><p>Личные, городские, VIP, коллекции и сундуки включаются по отдельности.</p><p><b>Выполнять и забирать награду — разные галочки.</b> Можно выполнять городские задания, а награду оставить себе и забрать вручную.</p><p>Награды можно придержать: не сдавать в выходные или сдавать только после полуночи.</p></div></details><details><summary>Жители и гостиница</summary><div><p>Здесь правила: кого нанимать, кого выселять и ниже какого уровня. Бот может расставлять людей по работам мечты и обучать специалистов.</p><p>Начните с осторожных правил и посмотрите журнал. Выселение необратимо.</p></div></details><details><summary>Лабиринт и ивенты</summary><div><p><b>Лабиринт:</b> выберите, когда идти, до какой комнаты и сколько ключей оставлять.</p><p><b>Ивенты:</b> Ферма, Бюро заказов, Рыбалка и Марафон 2027 включаются отдельно. В «Основе» они выключены, а в «Максимуме» включены.</p></div></details><details><summary>Город</summary><div><p>Приглашения игроков, должности новичкам, взнос в бюджет и инвесторы. Для приглашений и должностей нужны права в городе.</p><p>Взнос в бюджет уходит один раз за игровые сутки. Пока вы не включите его сами, бот ничего не вносит.</p></div></details><details><summary>Баксы и пределы трат</summary><div><p>Траты баксов собраны в разделе «За баксы». Там же защита:</p><p><b>«Не тратить, если останется меньше»</b> — остаток, который бот не тронет.</p><p><b>«Дневной бюджет баксов»</b> — сколько можно потратить за день.</p><p>Пополнять счёт и платить настоящими деньгами бот не умеет.</p></div></details><details><summary>Темы и «Мастер тем»</summary><div><p>Откройте «≡ Вид» и «Темы и мастер тем». Готовая тема ставится одним щелчком.</p><p>Своя тема: «Новая тема из картинки», цвета подберутся сами. Готовую тему можно сохранить файлом и отправить другу. Картинки и мастер тем пока есть только на компьютере.</p></div></details><details><summary>Если что-то не работает</summary><div><p><b>Бот ничего не делает.</b> Проверьте три вещи: у аккаунта стоит галочка, он вошёл в игру, нужные функции включены.</p><p><b>Одна функция пропускается.</b> Нажмите «❓ Почему не сделал» под журналом.</p><p><b>На телефоне бот останавливается.</b> Разрешите Nebo Control работать без ограничений батареи.</p><p><b>Не помогло.</b> Нажмите «Разработчику» под журналом и вставьте текст в чат. Пароли и ники там скрыты. Пароль не отправляйте никому.</p></div></details>
- </div>
-</div></section>
 </main>
 
 <footer class="lobby" id="lobby" data-floor="0"><div class="wrap">
@@ -325,6 +303,14 @@ h1 span{display:inline-block;white-space:nowrap}
 </div></footer>
 
 
+<aside class="invite" id="invite" aria-label="Приглашение в чат">
+ <button class="x" type="button" aria-label="Закрыть">×</button>
+ <h3>Пока качается, загляните к нам</h3>
+ <p>В чате сидят игроки, которые сами пользуются ботом каждый день. Застряли на настройке — просто спросите.</p>
+ <ul><li>подскажут, что включить под ваш аккаунт;</li><li>о новых версиях и ивентах узнаете первыми;</li><li>можно предложить свою идею для бота.</li></ul>
+ <a class="btn" href="https://t.me/NeboControlChat" target="_blank" rel="noopener">Зайти в чат</a>
+ <a class="vk" href="https://vk.ru/club168423661" target="_blank" rel="noopener">Не открывается Telegram? Мы есть ВКонтакте</a>
+</aside>
 <script>
 (function(){
 var quiet=matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window);
@@ -376,8 +362,8 @@ fetch('https://api.github.com/repos/'+R+'/releases?per_page=100').then(function(
  paint();
 }).catch(function(){});
 var help={
- win:'<li>Дождитесь конца загрузки и откройте файл из папки «Загрузки».</li><li>Если Windows покажет синее окно, нажмите «Подробнее», затем «Выполнить в любом случае»: у программы нет платной подписи издателя.</li><li>Дальше — <a href="#guide">первый запуск по шагам</a>.</li>',
- apk:'<li>Дождитесь конца загрузки и откройте файл из шторки уведомлений.</li><li>Телефон спросит разрешение на установку из браузера: разрешите и вернитесь назад.</li><li>Дальше — <a href="#guide">первый запуск по шагам</a>.</li>'};
+ win:'<li>Дождитесь конца загрузки и откройте файл из папки «Загрузки».</li><li>Если Windows покажет синее окно, нажмите «Подробнее», затем «Выполнить в любом случае»: у программы нет платной подписи издателя.</li><li>Добавьте аккаунт игры, отметьте нужные функции и нажмите ▶.</li>',
+ apk:'<li>Дождитесь конца загрузки и откройте файл из шторки уведомлений.</li><li>Телефон спросит разрешение на установку из браузера: разрешите и вернитесь назад.</li><li>Добавьте аккаунт игры, отметьте нужные функции и нажмите ▶.</li>'};
 help.win7=help.win;
 $$('[data-get]').forEach(function(a){a.addEventListener('click',function(){
  var k=a.dataset.get,n=$('#note');n.innerHTML='<h3>Скачивание началось</h3><ol>'+help[k]+'</ol><p style="margin-top:12px"><a href="'+link[k]+'">Не началось? Скачать ещё раз</a></p>';n.hidden=false;
@@ -403,6 +389,11 @@ if(window.EVENT){fest.hidden=false;$$('[data-year]').forEach(function(q){q.textC
  var burst=function(){if(fw.width!==fest.clientWidth){fw.width=fest.clientWidth;fw.height=fest.clientHeight}var X=fw.width*(.12+Math.random()*.76),Y=fw.height*(.12+Math.random()*.4),q=C[Math.random()*6|0],w=C[Math.random()*6|0];for(var i=0;i<90;i++){var a=i/90*6.283,v=2.2+Math.random()*4.2;sp.push({x:X,y:Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%3?q:w})}if(!run)run=requestAnimationFrame(fire)};
  var salute=function(){[0,260,520,900,1300].forEach(function(d){setTimeout(burst,d)})};$('#boom').addEventListener('click',salute);
  if(!quiet)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){salute();o.disconnect()}},{threshold:.45}).observe(fest)}
+/* приглашение: только после скачивания и только один раз */
+var inv=$('#invite'),asked=false;try{asked=localStorage.getItem('nc-chat')==='1'}catch(e){}
+function bye(){inv.classList.remove('on')}
+$$('[data-get]').forEach(function(a){a.addEventListener('click',function(){if(asked)return;asked=true;try{localStorage.setItem('nc-chat','1')}catch(e){}setTimeout(function(){inv.classList.add('on')},2200)})});
+$$('#invite .x,#invite a').forEach(function(a){a.addEventListener('click',bye)});document.addEventListener('keydown',function(e){if(e.key==='Escape')bye()});
 /* «Скрыть ники» */
 var veil=$('#veil'),vb=$('#veilBtn');
 function hide(){var on=veil.classList.toggle('on');vb.setAttribute('aria-pressed',on);vb.textContent=on?'Показать ники':'Скрыть ники';
